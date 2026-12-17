@@ -1,0 +1,12 @@
+# Copyright 2026 Digitalwave Hungary Ltd.
+# Author: Ervin Hegedus <airween@digitalwave.hu>
+# SPDX-License-Identifier: Apache-2.0
+
+ngx_addon_name=ngx_http_ja4_module
+ngx_module_type=HTTP
+ngx_module_name=ngx_http_ja4_module
+ngx_module_srcs="$ngx_addon_dir/ngx_http_ja4_module.c $ngx_addon_dir/ja4_parser.c"
+ngx_module_deps="$ngx_addon_dir/ja4_parser.h"
+ngx_module_libs=OPENSSL
+
+. auto/module
