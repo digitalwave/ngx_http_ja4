@@ -90,13 +90,17 @@ integration-asan: $(BUILD)/asan/$(MODULE) $(CLIENTS)
 
 test: check integration
 
+# cppcheck before 2.11 (Debian 12) does not know --check-level.
+CHECK_LEVEL = $(shell $(CPPCHECK) --check-level=exhaustive --version \
+                >/dev/null 2>&1 && echo --check-level=exhaustive)
+
 # The module with nginx's headers, from the last build; the rest without any.
 cppcheck: $(BUILD)/$(MODULE)
-	$(CPPCHECK) --enable=warning,performance,portability --std=c11 \
+	$(CPPCHECK) $(CHECK_LEVEL) --enable=warning,performance,portability --std=c11 \
 	  --library=posix,openssl --inline-suppr --error-exitcode=1 \
 	  ja4_parser.c tests/test_parser.c tests/fuzz_parser.c tests/tls12_client.c \
 	  tests/many_exts.c
-	cd $(BUILD)/nginx && $(CPPCHECK) --enable=warning,performance,portability \
+	cd $(BUILD)/nginx && $(CPPCHECK) $(CHECK_LEVEL) --enable=warning,performance,portability \
 	  --std=c11 --library=posix,openssl --inline-suppr --error-exitcode=1 \
 	  --suppress='*:src/*' --suppress='*:objs/*' \
 	  -DNGX_HTTP_SSL=1 -DOPENSSL_VERSION_NUMBER=0x30000000L \
